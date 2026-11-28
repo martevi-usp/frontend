@@ -7,7 +7,7 @@ The landing work uses two automated test levels plus static/build checks:
 | Level | Tool | Covered behavior |
 |---|---|---|
 | Unit | Vitest in Node | Initial controller state, immutable destination transition, and referential stability for a repeated selection. |
-| Integration | Vitest + React server renderer + `MemoryRouter` + MUI `ThemeProvider` | Landing narrative and first museum caption render at `/`, carousel controls are present, all three destinations appear as links, and `/tarefa-do-daiki` renders its placeholder. |
+| Integration | Vitest + React server renderer + `MemoryRouter` + MUI `ThemeProvider` | Landing narrative and first museum caption render at `/`, carousel controls are present, all three destinations appear as links, and `/museus` renders exactly the 30-museum source list, metadata, and only the available galleries represented in that list. |
 | Static | TypeScript (`npm run typecheck`) | Production source, test source, and configuration types. |
 | Build | Vite (`npm run build`) | The complete application compiles and emits a production bundle. |
 | Lint | Oxlint (`npm run lint`) | Source lint rules; current output contains only warnings that predate this landing change in other modules. |
@@ -20,8 +20,9 @@ The landing work uses two automated test levels plus static/build checks:
 | Selecting another destination updates the preview state without mutation | `landingController.test.ts`: “selects a destination without mutating the previous state” |
 | Re-selecting the active item avoids a needless state object | `landingController.test.ts`: “keeps the same state object...” |
 | The old placeholder is replaced by the complete narrative | `landingRoutes.test.tsx`: “renders the complete landing narrative...” |
-| Links reach the atrium, puzzle, and Daiki page | `landingRoutes.test.tsx`: “integrates the three requested destinations...” |
-| The provisional page has its own route and content | `landingRoutes.test.tsx`: “renders the Daiki placeholder...” |
+| Links reach the atrium, puzzle, and museum directory | `landingRoutes.test.tsx`: “integrates the three requested destinations...” |
+| The museum directory lists exactly the 30 source museums | `landingRoutes.test.tsx`: “renders the static museum directory and links only available integrations” |
+| Museum cards include collection highlights and visitor addresses | `landingRoutes.test.tsx`: “renders the static museum directory and links only available integrations” |
 | The carousel uses the first museum from the atrium catalog and exposes its controls | `landingRoutes.test.tsx`: “renders the first museum from the atrium catalog and carousel controls” |
 
 ## Execution evidence

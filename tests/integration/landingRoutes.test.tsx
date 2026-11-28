@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 import { AppRoutes } from '../../src/App'
 import { MUSEUMS } from '../../src/components/museums/catalog'
+import { MUSEUM_DIRECTORY } from '../../src/components/museums/directory'
 import { theme } from '../../src/theme'
 
 function renderRoute(path: string) {
@@ -47,17 +48,35 @@ describe('landing routes', () => {
 
     expect(html).toContain('href="/atrio"')
     expect(html).toContain('href="/quebra-cabeca"')
-    expect(html).toContain('href="/tarefa-do-daiki"')
+    expect(html).toContain('href="/museus"')
+    expect(html).toContain('aria-label="Prévia de museus de diferentes lugares do mundo."')
   })
 
-  it('renders the Daiki placeholder on its own route', () => {
-    const html = renderRoute('/tarefa-do-daiki')
+  it('renders the museum directory with online visits and available galleries', () => {
+    const html = renderRoute('/museus')
 
-    expect(html).toContain('tarefa do daiki')
-    expect(html).not.toContain('Sua experiência começa aqui')
+    expect(html).toContain(`${MUSEUM_DIRECTORY.length} museus para descobrir`)
+    expect(MUSEUM_DIRECTORY).toHaveLength(30)
+    expect(html).toContain('O que você vai encontrar')
+    expect(html).toContain('Endereço de visita')
+    expect(html).toContain('Visitar online ↗')
+    expect(html).not.toContain('APIs externas')
+    for (const museum of MUSEUM_DIRECTORY) {
+      expect(html).toContain(museum.name)
+    }
+    for (const museum of MUSEUMS) {
+      const appearsInDirectory = MUSEUM_DIRECTORY.some((entry) => entry.providerId === museum.id)
+      expect(html.includes(`href="/museu/${museum.id}"`)).toBe(museum.enabled && appearsInDirectory)
+    }
+    for (const museum of MUSEUM_DIRECTORY) {
+      expect(museum.collectionHighlights.trim()).not.toBe('')
+      expect(museum.visitorAddress.trim()).not.toBe('')
+      expect(html).toContain(museum.collectionHighlights)
+      expect(html).toContain(museum.visitorAddress)
+    }
   })
 
-  it.each(['/atrio', '/quebra-cabeca', '/tarefa-do-daiki'])('links directly to the home page from %s', (path) => {
+  it.each(['/atrio', '/quebra-cabeca', '/museus'])('links directly to the home page from %s', (path) => {
     expect(renderRoute(path)).toMatch(
       /<a (?=[^>]*href="\/")(?=[^>]*aria-label="Voltar à página inicial")[^>]*>(?:(?!<\/a>).)*Voltar<\/a>/,
     )
