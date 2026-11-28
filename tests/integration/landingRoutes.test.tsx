@@ -57,6 +57,13 @@ describe('landing routes', () => {
     expect(html).not.toContain('Sua experiência começa aqui')
   })
 
+  it('renders a public museum link on museum detail pages', () => {
+    const html = renderRoute('/museu/met')
+
+    expect(html).toContain(`href="${MUSEUMS[0].publicUrl}"`)
+    expect(html).toContain('visitar página pública')
+  })
+
   it.each(['/atrio', '/quebra-cabeca', '/tarefa-do-daiki'])('links directly to the home page from %s', (path) => {
     expect(renderRoute(path)).toMatch(
       /<a (?=[^>]*href="\/")(?=[^>]*aria-label="Voltar à página inicial")[^>]*>(?:(?!<\/a>).)*Voltar<\/a>/,

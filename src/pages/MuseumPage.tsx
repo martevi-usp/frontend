@@ -68,6 +68,23 @@ export default function MuseumPage() {
           <Typography variant="body1" sx={{ mt: 2, maxWidth: '60ch' }}>
             {museum.blurb}
           </Typography>
+          <Typography
+            component="a"
+            href={museum.publicUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            variant="button"
+            sx={{
+              display: 'inline-block',
+              mt: 2,
+              pb: 0.5,
+              borderBottom: '1px solid',
+              color: 'text.primary',
+              textDecoration: 'none',
+            }}
+          >
+            visitar página pública ↗
+          </Typography>
         </Box>
         <Box
           component={MuseumBuilding}
