@@ -2,6 +2,8 @@ import { Box, ButtonBase, Typography, useMediaQuery } from '@mui/material'
 import type { Theme } from '@mui/material/styles'
 import { Link as RouterLink } from 'react-router-dom'
 import type { LandingDestination, LandingDestinationId } from '../../landing/content'
+import { MUSEUM_DIRECTORY } from '../museums/directory'
+import { MuseumWorldIllustration } from './MuseumWorldIllustration'
 
 interface DestinationShowcaseProps {
   destinations: readonly LandingDestination[]
@@ -71,24 +73,22 @@ function PuzzlePreview({ inline }: { inline: boolean }) {
   )
 }
 
-function DaikiPreview({ inline }: { inline: boolean }) {
+function MuseumsPreview({ inline }: { inline: boolean }) {
   return (
-    <Box sx={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', p: 4 }}>
-      <Box sx={{ position: 'absolute', inset: '11%', border: '1px dashed', borderColor: 'divider' }} />
+    <Box sx={{ position: 'absolute', inset: 0, p: { xs: 2, sm: 3, lg: 4 }, display: 'flex', flexDirection: 'column' }}>
+      <Typography variant="overline" sx={{ color: 'primary.main' }}>
+        arte · história · descobertas
+      </Typography>
       <Typography
         variant="h2"
-        sx={{ fontSize: inline ? 'clamp(32px, 7vw, 52px)' : 'clamp(42px, 7vw, 88px)', textAlign: 'center', maxWidth: '7ch' }}
+        sx={{ mt: 1, fontSize: inline ? 'clamp(28px, 5.5vw, 42px)' : 'clamp(42px, 6vw, 72px)', maxWidth: '14ch' }}
       >
-        tarefa do{' '}
-        <Box component="em" sx={{ color: 'primary.main', fontStyle: 'italic' }}>
-          daiki
-        </Box>
+        {inline ? `${MUSEUM_DIRECTORY.length} museus.` : 'Museus de todo o mundo.'}
       </Typography>
-      {!inline && (
-        <Typography variant="overline" sx={{ position: 'absolute', bottom: '7%' }}>
-          espaço em construção
-        </Typography>
-      )}
+      <MuseumWorldIllustration inline={inline} />
+      <Typography variant="overline" sx={{ mt: inline ? 0.5 : 1, color: 'text.secondary' }}>
+        {MUSEUM_DIRECTORY.length} museus para descobrir
+      </Typography>
     </Box>
   )
 }
@@ -96,7 +96,7 @@ function DaikiPreview({ inline }: { inline: boolean }) {
 const PREVIEWS = {
   atrium: AtriumPreview,
   puzzle: PuzzlePreview,
-  daiki: DaikiPreview,
+  museums: MuseumsPreview,
 }
 
 function DestinationPreview({ id, inline = false }: { id: LandingDestinationId; inline?: boolean }) {
@@ -105,7 +105,13 @@ function DestinationPreview({ id, inline = false }: { id: LandingDestinationId; 
     <Box
       aria-hidden={inline || undefined}
       aria-live={inline ? undefined : 'polite'}
-      aria-label={inline ? undefined : `Prévia de ${id}`}
+      aria-label={
+        inline
+          ? undefined
+          : id === 'museums'
+            ? 'Prévia de museus de diferentes lugares do mundo.'
+            : `Prévia de ${id}`
+      }
       sx={{
         position: 'relative',
         display: 'grid',

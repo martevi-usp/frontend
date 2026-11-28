@@ -58,7 +58,7 @@ registry could provide a stronger form of subtype polymorphism.
 
 ## Inheritance
 
-**Not used deliberately.** `HomePage`, `DaikiPage`,
+**Not used deliberately.** `HomePage`, `MuseumDirectoryPage`,
 `DestinationShowcase`, and `LandingMuseumCarousel` do not inherit from a
 base page or base component. They compose React components and share the MUI
 theme.
