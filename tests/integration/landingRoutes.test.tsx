@@ -3,8 +3,10 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 import { AppRoutes } from '../../src/App'
+import { DestinationShowcase } from '../../src/components/landing/DestinationShowcase'
 import { MUSEUMS } from '../../src/components/museums/catalog'
 import { MUSEUM_DIRECTORY } from '../../src/components/museums/directory'
+import { LANDING_DESTINATIONS } from '../../src/landing/content'
 import { theme } from '../../src/theme'
 
 function renderRoute(path: string) {
@@ -15,6 +17,16 @@ function renderRoute(path: string) {
       </MemoryRouter>
     </ThemeProvider>,
   )
+}
+
+/** How React's server renderer escapes text in markup (`'` becomes `&#x27;`). */
+function escapedText(text: string) {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#x27;')
 }
 
 describe('landing routes', () => {
@@ -49,6 +61,19 @@ describe('landing routes', () => {
     expect(html).toContain('href="/atrio"')
     expect(html).toContain('href="/quebra-cabeca"')
     expect(html).toContain('href="/museus"')
+  })
+
+  it('labels the museums preview when that destination is selected', () => {
+    // On desktop only the active destination's preview renders, and the atrium
+    // is active on first load, so this renders the showcase with museums active.
+    const html = renderToStaticMarkup(
+      <ThemeProvider theme={theme}>
+        <MemoryRouter>
+          <DestinationShowcase destinations={LANDING_DESTINATIONS} activeId="museums" onSelect={() => {}} />
+        </MemoryRouter>
+      </ThemeProvider>,
+    )
+
     expect(html).toContain('aria-label="Prévia de museus de diferentes lugares do mundo."')
   })
 
@@ -62,7 +87,7 @@ describe('landing routes', () => {
     expect(html).toContain('Visitar online ↗')
     expect(html).not.toContain('APIs externas')
     for (const museum of MUSEUM_DIRECTORY) {
-      expect(html).toContain(museum.name)
+      expect(html).toContain(escapedText(museum.name))
     }
     for (const museum of MUSEUMS) {
       const appearsInDirectory = MUSEUM_DIRECTORY.some((entry) => entry.providerId === museum.id)
@@ -71,8 +96,8 @@ describe('landing routes', () => {
     for (const museum of MUSEUM_DIRECTORY) {
       expect(museum.collectionHighlights.trim()).not.toBe('')
       expect(museum.visitorAddress.trim()).not.toBe('')
-      expect(html).toContain(museum.collectionHighlights)
-      expect(html).toContain(museum.visitorAddress)
+      expect(html).toContain(escapedText(museum.collectionHighlights))
+      expect(html).toContain(escapedText(museum.visitorAddress))
     }
   })
 
