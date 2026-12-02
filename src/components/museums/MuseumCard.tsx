@@ -23,9 +23,8 @@ export const MuseumCard = forwardRef<HTMLElement, MuseumCardProps>(function Muse
   return (
     <Box
       ref={ref}
-      // A disabled museum isn't just visually marked closed — it's not a
-      // link at all, so it can't be entered by click, tap, or keyboard.
-      {...(enabled ? { component: Link, to: `/museu/${museum.id}` } : { component: 'div', 'aria-disabled': true })}
+      component="div"
+      aria-disabled={!enabled}
       sx={{
         flex: '0 0 min(78vw, 380px)',
         scrollSnapAlign: 'center',
@@ -34,7 +33,7 @@ export const MuseumCard = forwardRef<HTMLElement, MuseumCardProps>(function Muse
         height: '100%',
         textDecoration: 'none',
         color: 'inherit',
-        cursor: enabled ? 'pointer' : 'default',
+        cursor: 'default',
         opacity: focused ? 1 : 0.3,
         transform: focused ? 'none' : 'scale(.94)',
         transition: `opacity .7s ${EASE}, transform .7s ${EASE}`,
@@ -120,11 +119,38 @@ export const MuseumCard = forwardRef<HTMLElement, MuseumCardProps>(function Muse
         >
           {museum.blurb}
         </Typography>
+        <Typography
+          variant="button"
+          component="a"
+          href={museum.publicUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          sx={{
+            alignSelf: 'flex-start',
+            display: 'inline-block',
+            mt: 1,
+            pb: 0.5,
+            borderBottom: '1px solid',
+            color: 'text.primary',
+            textDecoration: 'none',
+          }}
+        >
+          página pública ↗
+        </Typography>
         {enabled && (
           <Typography
             variant="button"
-            component="span"
-            sx={{ display: 'inline-block', mt: 1, pb: 0.5, borderBottom: '1px solid', color: 'text.primary' }}
+            component={Link}
+            to={`/museu/${museum.id}`}
+            sx={{
+              alignSelf: 'flex-start',
+              display: 'inline-block',
+              mt: 1,
+              pb: 0.5,
+              borderBottom: '1px solid',
+              color: 'text.primary',
+              textDecoration: 'none',
+            }}
           >
             entrar →
           </Typography>

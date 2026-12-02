@@ -77,6 +77,13 @@ describe('landing routes', () => {
     expect(html).toContain('aria-label="Prévia de museus de diferentes lugares do mundo."')
   })
 
+  it('renders a public museum link on museum detail pages', () => {
+    const html = renderRoute('/museu/met')
+
+    expect(html).toContain(`href="${MUSEUMS[0].publicUrl}"`)
+    expect(html).toContain('visitar página pública')
+  })
+
   it('renders the museum directory with online visits and available galleries', () => {
     const html = renderRoute('/museus')
 
@@ -107,4 +114,3 @@ describe('landing routes', () => {
     )
   })
 })
-

@@ -13,11 +13,12 @@ describe('MUSEUMS catalog', () => {
     expect(new Set(ids).size).toBe(ids.length)
   })
 
-  it('has non-empty name/location/blurb for every entry', () => {
+  it('has non-empty name/location/blurb/public URL for every entry', () => {
     for (const m of MUSEUMS) {
       expect(m.name.length).toBeGreaterThan(0)
       expect(m.location.length).toBeGreaterThan(0)
       expect(m.blurb.length).toBeGreaterThan(0)
+      expect(m.publicUrl).toMatch(/^https:\/\//)
     }
   })
 

@@ -9,6 +9,7 @@ export interface MuseumMeta {
   name: string
   location: string
   blurb: string
+  publicUrl: string
   // Required (not optional/default-true): this catalog is a short,
   // hand-authored list, so a forgotten flag on a new entry should be a
   // compile error, not a silent "fails open to enabled."
@@ -22,6 +23,7 @@ export const MUSEUMS: readonly MuseumMeta[] = [
     location: 'Nova York, Estados Unidos',
     blurb:
       'Um dos maiores museus de arte do mundo, com mais de dois milhões de obras — da Antiguidade à arte contemporânea — às margens do Central Park desde 1870.',
+    publicUrl: 'https://www.metmuseum.org/',
     enabled: true,
   },
   {
@@ -30,6 +32,7 @@ export const MUSEUMS: readonly MuseumMeta[] = [
     location: 'Chicago, Estados Unidos',
     blurb:
       'Acervo enciclopédico à beira do Lago Michigan, com força particular no impressionismo francês e na arte americana — de Seurat a Hopper.',
+    publicUrl: 'https://www.artic.edu/',
     enabled: true,
   },
   {
@@ -38,6 +41,7 @@ export const MUSEUMS: readonly MuseumMeta[] = [
     location: 'Cleveland, Estados Unidos',
     blurb:
       'Museu de entrada gratuita com acervo enciclopédico de mais de 60 mil obras, incluindo uma das coleções de arte asiática mais respeitadas dos Estados Unidos.',
+    publicUrl: 'https://www.clevelandart.org/',
     enabled: true,
   },
   {
@@ -46,6 +50,7 @@ export const MUSEUMS: readonly MuseumMeta[] = [
     location: 'Cambridge, Estados Unidos',
     blurb:
       'Três museus da Universidade Harvard — Fogg, Busch-Reisinger e Sackler — reunidos sob um só teto, com acervo forte em arte europeia, alemã e asiática.',
+    publicUrl: 'https://harvardartmuseums.org/',
     enabled: false,
   },
   {
@@ -54,6 +59,7 @@ export const MUSEUMS: readonly MuseumMeta[] = [
     location: 'Amsterdã, Países Baixos',
     blurb:
       'O museu nacional dos Países Baixos, guardião da Idade de Ouro holandesa — Rembrandt, Vermeer, Frans Hals — à beira do Museumplein.',
+    publicUrl: 'https://www.rijksmuseum.nl/',
     enabled: true,
   },
   {
@@ -62,6 +68,7 @@ export const MUSEUMS: readonly MuseumMeta[] = [
     location: 'Washington, Estados Unidos',
     blurb:
       'Acesso aberto ao acervo de dezenas de museus e institutos da Smithsonian, o maior complexo de museus e pesquisa do mundo.',
+    publicUrl: 'https://www.si.edu/',
     enabled: true,
   },
   {
@@ -70,6 +77,7 @@ export const MUSEUMS: readonly MuseumMeta[] = [
     location: 'Londres, Reino Unido',
     blurb:
       'O maior museu de artes decorativas e design do mundo, com acervo que vai de têxteis e cerâmica a moda, escultura e fotografia.',
+    publicUrl: 'https://www.vam.ac.uk/',
     enabled: true,
   },
 ] as const
