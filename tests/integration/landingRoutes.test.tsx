@@ -3,7 +3,10 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 import { AppRoutes } from '../../src/App'
+import { DestinationShowcase } from '../../src/components/landing/DestinationShowcase'
 import { MUSEUMS } from '../../src/components/museums/catalog'
+import { MUSEUM_DIRECTORY } from '../../src/components/museums/directory'
+import { LANDING_DESTINATIONS } from '../../src/landing/content'
 import { theme } from '../../src/theme'
 
 function renderRoute(path: string) {
@@ -14,6 +17,16 @@ function renderRoute(path: string) {
       </MemoryRouter>
     </ThemeProvider>,
   )
+}
+
+/** How React's server renderer escapes text in markup (`'` becomes `&#x27;`). */
+function escapedText(text: string) {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#x27;')
 }
 
 describe('landing routes', () => {
@@ -47,14 +60,21 @@ describe('landing routes', () => {
 
     expect(html).toContain('href="/atrio"')
     expect(html).toContain('href="/quebra-cabeca"')
-    expect(html).toContain('href="/tarefa-do-daiki"')
+    expect(html).toContain('href="/museus"')
   })
 
-  it('renders the Daiki placeholder on its own route', () => {
-    const html = renderRoute('/tarefa-do-daiki')
+  it('labels the museums preview when that destination is selected', () => {
+    // On desktop only the active destination's preview renders, and the atrium
+    // is active on first load, so this renders the showcase with museums active.
+    const html = renderToStaticMarkup(
+      <ThemeProvider theme={theme}>
+        <MemoryRouter>
+          <DestinationShowcase destinations={LANDING_DESTINATIONS} activeId="museums" onSelect={() => {}} />
+        </MemoryRouter>
+      </ThemeProvider>,
+    )
 
-    expect(html).toContain('tarefa do daiki')
-    expect(html).not.toContain('Sua experiência começa aqui')
+    expect(html).toContain('aria-label="Prévia de museus de diferentes lugares do mundo."')
   })
 
   it('renders a public museum link on museum detail pages', () => {
@@ -64,10 +84,33 @@ describe('landing routes', () => {
     expect(html).toContain('visitar página pública')
   })
 
-  it.each(['/atrio', '/quebra-cabeca', '/tarefa-do-daiki'])('links directly to the home page from %s', (path) => {
+  it('renders the museum directory with online visits and available galleries', () => {
+    const html = renderRoute('/museus')
+
+    expect(html).toContain(`${MUSEUM_DIRECTORY.length} museus para descobrir`)
+    expect(MUSEUM_DIRECTORY).toHaveLength(30)
+    expect(html).toContain('O que você vai encontrar')
+    expect(html).toContain('Endereço de visita')
+    expect(html).toContain('Visitar online ↗')
+    expect(html).not.toContain('APIs externas')
+    for (const museum of MUSEUM_DIRECTORY) {
+      expect(html).toContain(escapedText(museum.name))
+    }
+    for (const museum of MUSEUMS) {
+      const appearsInDirectory = MUSEUM_DIRECTORY.some((entry) => entry.providerId === museum.id)
+      expect(html.includes(`href="/museu/${museum.id}"`)).toBe(museum.enabled && appearsInDirectory)
+    }
+    for (const museum of MUSEUM_DIRECTORY) {
+      expect(museum.collectionHighlights.trim()).not.toBe('')
+      expect(museum.visitorAddress.trim()).not.toBe('')
+      expect(html).toContain(escapedText(museum.collectionHighlights))
+      expect(html).toContain(escapedText(museum.visitorAddress))
+    }
+  })
+
+  it.each(['/atrio', '/quebra-cabeca', '/museus'])('links directly to the home page from %s', (path) => {
     expect(renderRoute(path)).toMatch(
       /<a (?=[^>]*href="\/")(?=[^>]*aria-label="Voltar à página inicial")[^>]*>(?:(?!<\/a>).)*Voltar<\/a>/,
     )
   })
 })
-

@@ -7,7 +7,7 @@ The landing work uses two automated test levels plus static/build checks:
 | Level | Tool | Covered behavior |
 |---|---|---|
 | Unit | Vitest in Node | Initial controller state, immutable destination transition, and referential stability for a repeated selection. |
-| Integration | Vitest + React server renderer + `MemoryRouter` + MUI `ThemeProvider` | Landing narrative and first museum caption render at `/`, carousel controls are present, all three destinations appear as links, and `/tarefa-do-daiki` renders its placeholder. |
+| Integration | Vitest + React server renderer + `MemoryRouter` + MUI `ThemeProvider` | Landing narrative and first museum caption render at `/`, carousel controls are present, all three destinations appear as links, and `/museus` renders exactly the 30-museum source list, metadata, and only the available galleries represented in that list. |
 | Static | TypeScript (`npm run typecheck`) | Production source, test source, and configuration types. |
 | Build | Vite (`npm run build`) | The complete application compiles and emits a production bundle. |
 | Lint | Oxlint (`npm run lint`) | Source lint rules; current output contains only warnings that predate this landing change in other modules. |
@@ -20,13 +20,15 @@ The landing work uses two automated test levels plus static/build checks:
 | Selecting another destination updates the preview state without mutation | `landingController.test.ts`: “selects a destination without mutating the previous state” |
 | Re-selecting the active item avoids a needless state object | `landingController.test.ts`: “keeps the same state object...” |
 | The old placeholder is replaced by the complete narrative | `landingRoutes.test.tsx`: “renders the complete landing narrative...” |
-| Links reach the atrium, puzzle, and Daiki page | `landingRoutes.test.tsx`: “integrates the three requested destinations...” |
-| The provisional page has its own route and content | `landingRoutes.test.tsx`: “renders the Daiki placeholder...” |
+| Links reach the atrium, puzzle, and museum directory | `landingRoutes.test.tsx`: “integrates the three requested destinations...” |
+| The museums preview has a descriptive accessible label when selected | `landingRoutes.test.tsx`: “labels the museums preview when that destination is selected” |
+| The museum directory lists exactly the 30 source museums | `landingRoutes.test.tsx`: “renders the museum directory with online visits and available galleries” |
+| Museum cards include collection highlights and visitor addresses | `landingRoutes.test.tsx`: “renders the museum directory with online visits and available galleries” |
 | The carousel uses the first museum from the atrium catalog and exposes its controls | `landingRoutes.test.tsx`: “renders the first museum from the atrium catalog and carousel controls” |
 
 ## Execution evidence
 
-Execution date: 2026-11-27.
+Execution date: 2026-11-28.
 
 Command:
 
@@ -40,11 +42,16 @@ Observed log:
 RUN  v4.1.11 frontend
 
 Test Files  13 passed (13)
-Tests       123 passed (123)
+Tests       127 passed (127)
 ```
 
 The totals include the complete frontend suite. The landing contribution is
-two files and seven tests, with three unit tests and four integration tests.
+two files and eleven tests: three unit tests and eight integration tests (the
+home-link check runs once per route).
+
+The directory test compares names, highlights and addresses in their
+HTML-escaped form, as React's server renderer writes them (`Musée d&#x27;Orsay`
+for “Musée d'Orsay”).
 
 Local Chromium checks verified automatic rotation about every three seconds,
 a six-second pause after the last manual selection, and automatic resumption

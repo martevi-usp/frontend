@@ -5,7 +5,7 @@ export interface MissionPillar {
   highlight?: string
 }
 
-export type LandingDestinationId = 'atrium' | 'puzzle' | 'daiki'
+export type LandingDestinationId = 'atrium' | 'puzzle' | 'museums'
 
 export interface LandingDestination {
   id: LandingDestinationId
@@ -62,13 +62,13 @@ export const LANDING_DESTINATIONS: readonly LandingDestination[] = [
     path: '/quebra-cabeca',
   },
   {
-    id: 'daiki',
-    eyebrow: 'Próxima experiência',
-    title: 'Visite a nova sala.',
+    id: 'museums',
+    eyebrow: 'Novas descobertas',
+    title: 'Conheça mais museus.',
     description:
-      'Um espaço reservado para a próxima parte do percurso interativo, ainda em construção.',
-    action: 'Ver tarefa do Daiki',
-    path: '/tarefa-do-daiki',
+      'Descubra museus do Brasil e do mundo, explore seus acervos e encontre novas histórias para conhecer.',
+    action: 'Explorar museus',
+    path: '/museus',
   },
 ] as const
 
