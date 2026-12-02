@@ -85,7 +85,7 @@ export default function HomePage() {
                 }}
               >
                 <Box component="span" sx={{ display: 'block', mb: 1, fontSize: '1.25em' }}>
-                  Martevi:
+                  martevi:
                 </Box>
                 <Box component="em" sx={{ color: 'primary.main', fontStyle: 'italic' }}>
                   Democratizando
