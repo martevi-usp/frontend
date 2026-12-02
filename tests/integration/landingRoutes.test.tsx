@@ -33,7 +33,7 @@ describe('landing routes', () => {
   it('renders the complete landing narrative at the root route', () => {
     const html = renderRoute('/')
 
-    expect(html).toContain('Martevi:')
+    expect(html).toContain('martevi:')
     expect(html).toMatch(/<em[^>]*>Democratizando<\/em>.*<span[^>]*>o acesso à cultura<\/span>/)
     expect(html).not.toContain('A arte não deveria conhecer barreiras sociais, econômicas ou geográficas.')
     expect(html).toContain('O acesso à cultura não deve conhecer barreiras')
