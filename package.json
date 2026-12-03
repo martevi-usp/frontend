@@ -11,6 +11,7 @@
     "predeploy": "node -e \"if (!process.env.VITE_API_URL) { console.error('Set VITE_API_URL to the backend URL first, e.g. VITE_API_URL=https://<service>.run.app npm run deploy'); process.exit(1) }\"",
     "deploy": "npm run build && npx wrangler deploy",
     "test": "vitest run --config config/vitest.config.ts",
+    "coverage": "vitest run --coverage --config config/vitest.config.ts",
     "test:watch": "vitest --config config/vitest.config.ts",
     "typecheck": "tsc -b && tsc -p config/tsconfig.test.json"
   },
@@ -28,6 +29,7 @@
     "@types/node": "^24.13.3",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
+    "@vitest/coverage-v8": "^4.1.11",
     "@vitejs/plugin-react": "^6.0.4",
     "oxlint": "^1.75.0",
     "typescript": "~6.0.2",
