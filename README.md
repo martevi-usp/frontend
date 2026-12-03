@@ -9,6 +9,7 @@ npm install
 npm run dev        # http://localhost:5173
 npm run build
 npm test           # unit tests (Vitest)
+npm run coverage   # tests plus text, HTML and LCOV coverage reports
 ```
 
 ## Layout
